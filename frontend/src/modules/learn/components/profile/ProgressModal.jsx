@@ -1,3 +1,5 @@
+import { formatoPorcentaje, formatoRacha } from "../../../../shared/utils/formatos"; 
+
 export default function ProgressModal({
     isOpen,
     onClose,
@@ -75,7 +77,7 @@ export default function ProgressModal({
                     <div className="progress-grid">
                         <div className="progress-card">
                             <span>Progreso general</span>
-                            <strong>{progressData.generalProgress}%</strong>
+                            <strong>{formatoPorcentaje(progressData.generalProgress)}</strong>
                             <small>Curso completado</small>
                         </div>
 
@@ -89,13 +91,13 @@ export default function ProgressModal({
 
                         <div className="progress-card">
                             <span>Precisión media</span>
-                            <strong>{progressData.averageAccuracy}%</strong>
+                            <strong>{formatoPorcentaje(progressData.averageAccuracy)}</strong>
                             <small>En tests realizados</small>
                         </div>
 
                         <div className="progress-card">
                             <span>Racha actual</span>
-                            <strong>{progressData.streak} días 🔥</strong>
+                            <strong>{formatoRacha(progressData.streak)}</strong>
                             <small>Actividad seguida</small>
                         </div>
 

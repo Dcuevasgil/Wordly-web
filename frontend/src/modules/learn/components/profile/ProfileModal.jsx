@@ -1,5 +1,6 @@
 import { useState } from "react";
 import EditProfileModal from "./EditProfileModal";
+import { formatoRacha } from "../../../../shared/utils/formatos";
 
 export default function ProfileModal({ isOpen, onClose, origin }) {
     const [isEditOpen, setIsEditOpen] = useState(false);
@@ -82,7 +83,7 @@ export default function ProfileModal({ isOpen, onClose, origin }) {
                         <div className="modal-section">
                             <label>Racha</label>
                             <input 
-                                value={`${user.streak} días 🔥`}
+                                value={`${formatoRacha(user.streak)}`}
                                 readOnly
                             />
                         </div>
