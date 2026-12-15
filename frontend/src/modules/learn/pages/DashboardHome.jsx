@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { formatoPorcentaje, formatoRacha } from "../../../shared/utils/formatos";
 
 function DashboardHome() {
     const navigate = useNavigate();
@@ -12,7 +13,7 @@ function DashboardHome() {
             > 
                 <h3 className="dashboard-card-title">Lecciones</h3> 
 
-                <h1 className="dashboard-card-number">65%</h1>
+                <h1 className="dashboard-card-number">{formatoPorcentaje(65)}</h1>
 
                 <span className="dashboard-card-text">Completadas</span>
                 <span className="dashboard-card-subtext">13 / 20 lecciones</span>
@@ -24,7 +25,7 @@ function DashboardHome() {
             > 
                 <h3 className="dashboard-card-title">Test</h3> 
 
-                <h1 className="dashboard-card-number">43%</h1>
+                <h1 className="dashboard-card-number">{formatoPorcentaje(43)}</h1>
 
                 <span className="dashboard-card-text">Precisión media</span>
                 <span className="dashboard-card-subtext">Errores: 4.8</span>
@@ -52,7 +53,7 @@ function DashboardHome() {
                 <h3 className="dashboard-card-title">Racha diaria</h3>
 
                 <h1 className="dashboard-card-number">
-                    56 días🔥
+                    {formatoRacha(56)}
                 </h1>
 
                 <span className="dashboard-card-subtext">Tu mejor marca: 60</span>
