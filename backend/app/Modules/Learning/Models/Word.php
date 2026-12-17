@@ -10,8 +10,6 @@ class Word extends Model {
 
     protected $table = 'words';
     protected $primaryKey = 'id_words';
-    // protected $foreignKeyLanguage = 'origin_language_id';
-    // protected $foreignKeyWords = 'word_id';
 
     
     const CREATED_AT = 'register_date';
@@ -22,7 +20,8 @@ class Word extends Model {
     protected $fillable = [
         'origin_language_id',
         'text',
-        'difficult'
+        'difficult',
+        'level'
     ];
 
     protected $casts = [
