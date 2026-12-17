@@ -103,9 +103,12 @@ class ChatService {
      */
     private function generateReply(int $userId, ChatConversation $conversation): array {
 
+        // El nivel se usa dos veces: en el prompt y para filtrar el vocabulario
+        $level = $this->userContext->getCurrentLevel($userId);
+
         $systemPrompt = $this->prompt->build(
-            $this->userContext->getCurrentLevel($userId),
-            $this->userContext->getVocabularySample($userId, config('chat.vocabulary_window')),
+            $level,
+            $this->userContext->getVocabularySample($userId, $level, config('chat.vocabulary_window')),
         );
 
         $history = $conversation->messages()
